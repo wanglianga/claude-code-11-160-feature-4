@@ -45,6 +45,9 @@ def seed_users(db: Session) -> dict[str, User]:
         ("wardrobe", "阿绣", "wardrobe", "服装", "服装造型：衣装与角色造型状态确认"),
         ("props1", "老周", "props", "道具", "道具组长：道具布置与变化登记"),
         ("props2", "小吴", "props", "道具", "道具员：道具布置（可与组长给出相反确认）"),
+        ("actor_a", "顾云舟(A·主演)", "actor", None, "服装专项演员 A：可提交本人试装预约与意见"),
+        ("actor_b", "韩策(B·替身)", "actor", None, "服装专项演员 B：与 A 同外观轮换，可提交试装意见"),
+        ("actor_c", "陶禾(C·临时替补)", "actor", None, "服装专项临时替补 C：演员临时更换分支"),
     ]
     users: dict[str, User] = {}
     for username, name, role, dept, _desc in specs:
@@ -400,7 +403,12 @@ def seed_script(db: Session) -> dict:
         ))
 
     db.flush()
-    return {"scenes": scene_map, "states": state_map, "assets": assets}
+    # 服装试装/改制专项基线（A/B/C 演员、同款衣件与可逆结构、轮换与并行槽位）
+    from .wardrobe_seed import seed_wardrobe
+
+    wardrobe = seed_wardrobe(db)
+    db.flush()
+    return {"scenes": scene_map, "states": state_map, "assets": assets, "wardrobe": wardrobe}
 
 
 def init_db() -> None:
@@ -421,13 +429,40 @@ _PRESERVE_TABLES = {"users", "auth_tokens"}
 
 
 def reset_and_seed(db: Session) -> dict:
-    """演示/重置用：清空全部业务表并重新播种剧本与拍摄日；保留账号和登录态。"""
+    """演示/重置用：清空全部业务表并重新播种剧本与拍摄日；保留账号和登录态。
+
+    服装域新增了 wardrobe_slots↔wardrobe_shoots、slots↔orders、
+    damage_reports↔orders 等循环外键，按 sorted_tables 逐表 DELETE 会因
+    删除顺序触发 FK 约束；SQLite 下在独立 DBAPI 连接上临时
+    PRAGMA foreign_keys=OFF 后清空（仅重置流程使用），其余数据库仍按
+    依赖逆序删除。
+    """
     # 调用方会话可能已加载过旧数据（如鉴权依赖），先清空身份映射
     db.expunge_all()
-    # 按外键依赖的逆序删除业务数据（sorted_tables 为父表在前）
-    for table in reversed(Base.metadata.sorted_tables):
-        if table.name in _PRESERVE_TABLES:
-            continue
-        db.execute(table.delete())
-    db.flush()
+
+    if engine.dialect.name == "sqlite":
+        raw_conn = engine.raw_connection()
+        try:
+            dbapi = raw_conn.connection
+            cursor = dbapi.cursor()
+            # PRAGMA foreign_keys 是连接级设置且不能在事务内切换；
+            # 该新连接尚未执行过 DML，直接关闭即可。
+            cursor.execute("PRAGMA foreign_keys=OFF")
+            for table in Base.metadata.sorted_tables:
+                if table.name in _PRESERVE_TABLES:
+                    continue
+                cursor.execute(f"DELETE FROM {table.name}")
+            raw_conn.commit()
+            # 删除事务已提交，切回连接级外键约束，再归还连接池
+            cursor.execute("PRAGMA foreign_keys=ON")
+            cursor.close()
+        finally:
+            raw_conn.close()
+    else:  # pragma: no cover - 题目交付使用 SQLite
+        # 按外键依赖的逆序删除业务数据（sorted_tables 为父表在前）
+        for table in reversed(Base.metadata.sorted_tables):
+            if table.name in _PRESERVE_TABLES:
+                continue
+            db.execute(table.delete())
+        db.flush()
     return seed_script(db)

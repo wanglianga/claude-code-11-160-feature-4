@@ -26,6 +26,12 @@ DEMO_ACCOUNTS = [
      "title": "道具组长", "duty": "道具逐项确认与变化登记"},
     {"username": "props2", "password": "123456", "display_name": "小吴", "role": "props",
      "title": "道具员", "duty": "道具确认（演示与组长相反确认/漏报）"},
+    {"username": "actor_a", "password": "123456", "display_name": "顾云舟(A·主演)", "role": "actor",
+     "title": "演员 A", "duty": "服装专项：A 主演试装预约与本人意见（同外观轮换）"},
+    {"username": "actor_b", "password": "123456", "display_name": "韩策(B·替身)", "role": "actor",
+     "title": "演员 B", "duty": "服装专项：B 动作替身试装意见与轮换配方"},
+    {"username": "actor_c", "password": "123456", "display_name": "陶禾(C·替补)", "role": "actor",
+     "title": "演员 C", "duty": "服装专项：临时更换替补，大码衣件 G-FY-03 试装"},
 ]
 
 

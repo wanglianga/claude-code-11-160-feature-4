@@ -16,9 +16,10 @@ from sqlalchemy import select
 
 from .config import settings
 from .db import SessionLocal
-from .models import User
-from .routers import auth, board, demo, meta, takes
+from .models import User, WardrobeActor
+from .routers import auth, board, demo, meta, takes, wardrobe
 from .seed import init_db, seed_all
+from .wardrobe_seed import seed_wardrobe
 
 app = FastAPI(
     title="片场连续性工作系统 API",
@@ -41,6 +42,7 @@ app.include_router(auth.router)
 app.include_router(meta.router)
 app.include_router(board.router)
 app.include_router(takes.router)
+app.include_router(wardrobe.router)
 app.include_router(demo.router)
 
 
@@ -62,6 +64,10 @@ def _startup_seed() -> None:
         with SessionLocal() as db:
             if not db.scalar(select(User).where(User.username == "ad")):
                 seed_all(db)
+                db.commit()
+            elif not db.scalar(select(WardrobeActor)):
+                # 兼容在本特性加入前已创建的数据库：补齐服装专项基线（幂等）
+                seed_wardrobe(db)
                 db.commit()
 
 

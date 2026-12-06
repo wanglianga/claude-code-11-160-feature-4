@@ -14,6 +14,7 @@ const SCENARIOS = [
   { icon: '⚔️', title: '两人相反确认', desc: '两名道具对 S04 信封项分别确认符合/不符，状态冲突并阻断开拍，直到重新核对。', to: '/board' },
   { icon: '🛟', title: '例外批准后镜头改场', desc: '导演例外精确到 S02-MAIN-01×S02-R02；镜头改到 S05 后例外自动失效。', to: '/exceptions' },
   { icon: '📊', title: '12 项 × 20 次模拟', desc: '全检 240 项次 vs 绑定复用 20 项次（首 12 + 补 8），含等待与维护口径。', to: '/simulation' },
+  { icon: '🧥', title: '服装试装与改制专项', desc: 'A/B 同外观两演员共用可逆衣件：试装预约、配方改制、改后复验、导演签定、助理准备；争同件/改前照/缺配方/返修/换角五核查与 4+2 轮换工时。', to: '/wardrobe' },
 ]
 
 export default function DashboardPage() {

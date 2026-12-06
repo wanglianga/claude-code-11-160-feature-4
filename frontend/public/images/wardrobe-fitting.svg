@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="900" height="560" fill="#eef2f7"/>
+  <text x="450" y="48" text-anchor="middle" font-size="30" font-weight="800" fill="#22304a">演员试装 · 指定衣件 + 贴合/活动范围/照片/需改部位</text>
+
+  <!-- fitting room mirror -->
+  <g transform="translate(120,90)">
+    <rect x="0" y="0" width="420" height="420" rx="24" fill="#ffffff" stroke="#c7d0de" stroke-width="4"/>
+    <rect x="18" y="18" width="384" height="384" rx="16" fill="#f7f9fc"/>
+    <!-- actor silhouette in coat -->
+    <g transform="translate(210,60)">
+      <circle cx="0" cy="34" r="26" fill="#d9b08c" stroke="#8a6a4a" stroke-width="3"/>
+      <path d="M-14 62 q14 -10 28 0 l6 26 h-40 Z" fill="#3a4152"/>
+      <path d="M0 88 L-58 120 L-70 300 L-20 300 L0 200 L20 300 L70 300 L58 120 Z" fill="#4a4f58" stroke="#2e333b" stroke-width="4"/>
+      <path d="M0 88 L-22 140 L0 180 L22 140 Z" fill="#5a606b" stroke="#2e333b" stroke-width="3"/>
+      <!-- arms raised motion -->
+      <path d="M-56 128 L-110 70" stroke="#4a4f58" stroke-width="20" stroke-linecap="round"/>
+      <path d="M56 128 L110 70" stroke="#4a4f58" stroke-width="20" stroke-linecap="round"/>
+      <circle cx="-112" cy="66" r="12" fill="#d9b08c" stroke="#8a6a4a" stroke-width="3"/>
+      <circle cx="112" cy="66" r="12" fill="#d9b08c" stroke="#8a6a4a" stroke-width="3"/>
+      <!-- measurement lines -->
+      <g stroke="#3563a8" stroke-width="2.5" stroke-dasharray="7 5" fill="none">
+        <line x1="-70" y1="120" x2="70" y2="120"/>
+        <line x1="70" y1="120" x2="70" y2="300"/>
+        <line x1="-58" y1="150" x2="-118" y2="74"/>
+      </g>
+      <text x="78" y="215" font-size="15" font-weight="700" fill="#3563a8">袖长</text>
+      <text x="-150" y="120" font-size="15" font-weight="700" fill="#3563a8">肩宽</text>
+    </g>
+    <text x="210" y="392" text-anchor="middle" font-size="18" font-weight="700" fill="#3a4152">镜前试装 · 抬臂/转身/坐下/跨步活动检查</text>
+  </g>
+
+  <!-- right panel: record card -->
+  <g transform="translate(580,96)">
+    <rect width="280" height="408" rx="16" fill="#fffaf0" stroke="#d8c9a8" stroke-width="3"/>
+    <rect width="280" height="52" rx="16" fill="#2f4a5a"/>
+    <rect y="26" width="280" height="26" fill="#2f4a5a"/>
+    <text x="140" y="35" text-anchor="middle" font-size="20" font-weight="800" fill="#f5ead6">试装记录 FittingRecord</text>
+
+    <g font-size="16" fill="#3a4152">
+      <text x="18" y="86" font-weight="800" fill="#22304a">① 贴合度</text>
+      <text x="18" y="112">肩线 / 胸围 / 腰围 / 袖长 / 衣长 / 领围</text>
+      <text x="18" y="138" fill="#8a5a17" font-weight="700">结论：adjust（需可逆调节）</text>
+
+      <text x="18" y="178" font-weight="800" fill="#22304a">② 活动范围 ROM</text>
+      <text x="18" y="204">抬臂 ✓ 正常　转身 ✓ 正常</text>
+      <text x="18" y="230">坐下 ✓ 正常　跨步 ✓ 正常</text>
+
+      <text x="18" y="270" font-weight="800" fill="#22304a">③ 外观照片</text>
+      <rect x="18" y="284" width="120" height="74" rx="8" fill="#e7f0fb" stroke="#c4d6f2"/>
+      <text x="78" y="327" text-anchor="middle" font-size="15" fill="#2c5a9e">onbody 上身照</text>
+      <rect x="150" y="284" width="112" height="74" rx="8" fill="#e4f3eb" stroke="#bfe3d0"/>
+      <text x="206" y="327" text-anchor="middle" font-size="15" fill="#1f6b4c">after 改后照</text>
+
+      <text x="18" y="388" font-weight="800" fill="#22304a">④ 需改部位 → 工单逐项改制</text>
+      <text x="18" y="410" font-size="14" fill="#7a5413">袖长/腰围等 → 可逆配方；剪裁 → 不可逆</text>
+    </g>
+  </g>
+</svg>

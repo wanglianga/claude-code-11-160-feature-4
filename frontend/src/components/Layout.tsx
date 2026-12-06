@@ -8,6 +8,7 @@ const NAV = [
   { to: '/', label: '拍摄日总览', icon: '🎬', end: true },
   { to: '/script', label: '剧本与镜头', icon: '📖' },
   { to: '/board', label: '连续性确认板', icon: '✅' },
+  { to: '/wardrobe', label: '服装试装改制', icon: '🧥' },
   { to: '/takes', label: '场记条次', icon: '🎞️' },
   { to: '/exceptions', label: '例外审批', icon: '🛟' },
   { to: '/review', label: '故事顺序回看', icon: '🔗' },

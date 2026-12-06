@@ -62,7 +62,7 @@ def main() -> int:
         ok("健康检查", r.status_code == 200 and r.json()["ok"], r.text[:120])
 
         acc = client.get("/api/auth/demo-accounts").json()["accounts"]
-        ok("演示账号清单 6 个", len(acc) == 6, f"{[a['username'] for a in acc]}")
+        ok("演示账号清单 9 个（6 剧组 + 3 服装演员）", len(acc) == 9, f"{[a['username'] for a in acc]}")
 
         # 登录
         headers = {}

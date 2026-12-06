@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="900" height="560" fill="#f4ecd9"/>
+  <text x="450" y="48" text-anchor="middle" font-size="30" font-weight="800" fill="#22304a">衣件损坏与返修 · 返修闭环前不得开拍</text>
+
+  <g transform="translate(90,100)">
+    <rect width="380" height="400" rx="18" fill="#fffaf0" stroke="#d8c9a8" stroke-width="3"/>
+    <rect width="380" height="54" rx="18" fill="#4a2230"/>
+    <rect y="27" width="380" height="27" fill="#4a2230"/>
+    <text x="190" y="36" text-anchor="middle" font-size="20" font-weight="800" fill="#f5ead6">损坏报告 DMG · 右袖夹扣绷断</text>
+    <!-- sleeve close-up -->
+    <g transform="translate(190,220)">
+      <path d="M-70 -120 L-30 160 L40 160 L70 -120 Z" fill="#4a4f58" stroke="#2e333b" stroke-width="4"/>
+      <rect x="-40" y="40" width="80" height="26" rx="6" fill="#e0a93e" stroke="#8a5a17" stroke-width="3"/>
+      <!-- broken clip -->
+      <path d="M-14 52 l14 -14 l10 10 l14 -12" stroke="#c94f4f" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g stroke="#c94f4f" stroke-width="3" stroke-linecap="round">
+        <line x1="-30" y1="86" x2="6" y2="120"/>
+        <line x1="6" y1="86" x2="-30" y2="120"/>
+      </g>
+      <circle cx="0" cy="53" r="46" fill="none" stroke="#c94f4f" stroke-width="4" stroke-dasharray="7 6"/>
+    </g>
+    <text x="190" y="360" text-anchor="middle" font-size="17" fill="#8f2b25" font-weight="700">夹扣断裂、调节带脱线 → 衣件状态 repair</text>
+    <text x="190" y="386" text-anchor="middle" font-size="15" fill="#5a4128">自动建立返修工单 WO-REPAIR，槽位准备闸门阻断</text>
+  </g>
+
+  <!-- repair flow -->
+  <g transform="translate(520,110)" font-size="17" fill="#3a4152">
+    <rect width="320" height="380" rx="16" fill="#ffffff" stroke="#d8c9a8" stroke-width="3"/>
+    <text x="160" y="42" text-anchor="middle" font-size="20" font-weight="800" fill="#22304a">返修工单状态机</text>
+
+    <g transform="translate(24,70)">
+      <rect width="272" height="52" rx="10" fill="#fbe7e4" stroke="#e0a09a"/>
+      <text x="136" y="33" text-anchor="middle" font-weight="800" fill="#a5332c">① 报损 / 工单 draft（未修）</text>
+    </g>
+    <path d="M160 126 v22" stroke="#b9a98a" stroke-width="4" marker-end="url(#arr)"/>
+    <g transform="translate(24,150)">
+      <rect width="272" height="52" rx="10" fill="#faf0dd" stroke="#d9b36a"/>
+      <text x="136" y="33" text-anchor="middle" font-weight="800" fill="#8a5a17">② 开工 + 推进时钟 + 实施记录</text>
+    </g>
+    <path d="M160 206 v22" stroke="#b9a98a" stroke-width="4" marker-end="url(#arr)"/>
+    <g transform="translate(24,230)">
+      <rect width="272" height="52" rx="10" fill="#e7f0fb" stroke="#c4d6f2"/>
+      <text x="136" y="33" text-anchor="middle" font-weight="800" fill="#274c86">③ 改后复验（实测+after 照）</text>
+    </g>
+    <path d="M160 286 v22" stroke="#b9a98a" stroke-width="4" marker-end="url(#arr)"/>
+    <g transform="translate(24,310)">
+      <rect width="272" height="52" rx="10" fill="#e4f3eb" stroke="#bfe3d0"/>
+      <text x="136" y="33" text-anchor="middle" font-weight="800" fill="#1f6b4c">④ resolved · 衣件恢复可用 → 才可开拍</text>
+    </g>
+  </g>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 Z" fill="#b9a98a"/>
+    </marker>
+  </defs>
+</svg>

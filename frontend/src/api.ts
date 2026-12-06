@@ -2,6 +2,7 @@
 import type {
   Board, Change, DemoAccount, DemoReport, ExceptionInfo, Requirement, ScriptBundle,
   SimulationResult, Take, Todos, UserInfo, ReviewBundle, Day,
+  WardrobeState, RotationCalculator, WardrobeDemoReport, WardrobeSlot,
 } from './types'
 
 const TOKEN_KEY = 'continuity_token'
@@ -125,6 +126,56 @@ export const api = {
   runDemo: () => request<DemoReport>('POST', '/api/demo/run'),
   reset: () => request<{ ok: boolean; message: string }>('POST', '/api/admin/reset'),
   simulation: () => request<SimulationResult>('GET', '/api/simulation/run'),
+
+  // ---------- 服装试装与改制专项 ----------
+  wardrobe: {
+    state: (rounds = 6) => request<WardrobeState>('GET', `/api/wardrobe/state${qs({ rounds })}`),
+    calculator: (rounds = 6) => request<RotationCalculator>('GET', `/api/wardrobe/calculator${qs({ rounds })}`),
+    runDemo: () => request<WardrobeDemoReport>('POST', '/api/wardrobe/demo/run'),
+    advanceClock: (minutes: number) =>
+      request<{ current_at: string; label: string }>('POST', '/api/wardrobe/clock/advance', { minutes }),
+    createActor: (b: unknown) => request('POST', '/api/wardrobe/actors', b),
+    patchActor: (id: number, b: unknown) => request('PATCH', `/api/wardrobe/actors/${id}`, b),
+    createPiece: (b: unknown) => request('POST', '/api/wardrobe/pieces', b),
+    addStructure: (pieceId: number, b: unknown) =>
+      request('POST', `/api/wardrobe/pieces/${pieceId}/structures`, b),
+    approveShared: (pieceId: number, actorCodes: string[], note = '') =>
+      request('POST', `/api/wardrobe/pieces/${pieceId}/shared-approval`, { actor_codes: actorCodes, note }),
+    registerPhoto: (b: unknown) => request('POST', '/api/wardrobe/photos', b),
+    createAppointment: (b: unknown) => request('POST', '/api/wardrobe/appointments', b),
+    actorOpinion: (apptId: number, opinion: string) =>
+      request('POST', `/api/wardrobe/appointments/${apptId}/opinion`, { opinion }),
+    recordFitting: (apptId: number, b: unknown) =>
+      request('POST', `/api/wardrobe/appointments/${apptId}/fitting`, b),
+    createOrder: (b: unknown) => request('POST', '/api/wardrobe/orders', b),
+    startOrder: (orderId: number) => request('POST', `/api/wardrobe/orders/${orderId}/start`, {}),
+    executeItem: (orderId: number, itemId: number, b: unknown) =>
+      request('POST', `/api/wardrobe/orders/${orderId}/items/${itemId}/execute`, b),
+    verifyOrder: (orderId: number, b: unknown) =>
+      request<{ order: WardrobeState['orders'][number]; withdrawal: unknown }>(
+        'POST', `/api/wardrobe/orders/${orderId}/verify`, b,
+      ),
+    createDamage: (b: unknown) => request('POST', '/api/wardrobe/damage-reports', b),
+    createApproval: (b: unknown) => request('POST', '/api/wardrobe/approvals', b),
+    createSlot: (b: unknown) => request<WardrobeSlot>('POST', '/api/wardrobe/slots', b),
+    assignSlot: (slotId: number, b: unknown) =>
+      request<WardrobeSlot>('PATCH', `/api/wardrobe/slots/${slotId}/assign`, b),
+    slotEvaluation: (slotId: number) =>
+      request<WardrobeSlot['evaluation']>('GET', `/api/wardrobe/slots/${slotId}/evaluation`),
+    prepareSlot: (slotId: number) =>
+      request<{ slot: WardrobeSlot; evaluation: WardrobeSlot['evaluation'] }>(
+        'POST', `/api/wardrobe/slots/${slotId}/prepare`, {},
+      ),
+    shootSlot: (slotId: number, note = '') =>
+      request('POST', `/api/wardrobe/slots/${slotId}/shoot`, { note }),
+    rescheduleSlot: (slotId: number, b: { start_at: string; end_at: string; reason?: string }) =>
+      request<WardrobeSlot>('POST', `/api/wardrobe/slots/${slotId}/reschedule`, b),
+    resolveProduce: (slotId: number, pieceId: number) =>
+      request<WardrobeSlot>('POST', `/api/wardrobe/slots/${slotId}/resolve-produce`, { piece_id: pieceId }),
+    createReplacement: (b: unknown) => request('POST', '/api/wardrobe/replacements', b),
+    notices: () => request<WardrobeState['notices']>('GET', '/api/wardrobe/notices'),
+    readNotice: (id: number) => request('POST', `/api/wardrobe/notices/${id}/read`, {}),
+  },
 }
 
 export function selectedDayId(): number | null {

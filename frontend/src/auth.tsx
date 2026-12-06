@@ -59,6 +59,7 @@ export const ROLE_LABEL: Record<string, string> = {
   script: '场记',
   wardrobe: '服装造型',
   props: '道具',
+  actor: '演员',
 }
 
 export const CATEGORY_LABEL: Record<string, string> = {
@@ -89,6 +90,29 @@ export const STATUS_STYLE: Record<string, { label: string; cls: string }> = {
   connected: { label: '可衔接', cls: 'ok' },
   review: { label: '待复核衔接', cls: 'warn' },
   missing: { label: '尚无可用条', cls: 'bad' },
+  // 服装专项状态
+  raw: { label: '原坯未制备', cls: 'muted' },
+  ready: { label: '可用', cls: 'ok' },
+  altering: { label: '改制中', cls: 'warn' },
+  repair: { label: '返修中', cls: 'rec' },
+  cut: { label: '已剪裁(只合特定演员)', cls: 'bad' },
+  booked: { label: '已预约', cls: 'blue' },
+  fitted: { label: '已试装', cls: 'ok' },
+  draft: { label: '工单已提交·未改', cls: 'muted' },
+  in_progress: { label: '实施中', cls: 'warn' },
+  done: { label: '复验通过', cls: 'ok' },
+  rework: { label: '复验返工', cls: 'bad' },
+  approved: { label: '导演已签定', cls: 'ok' },
+  rejected: { label: '签定驳回', cls: 'bad' },
+  withdrawn: { label: '依据已撤回', cls: 'bad' },
+  planned: { label: '计划', cls: 'muted' },
+  blocked: { label: '已阻断', cls: 'bad' },
+  shot: { label: '已拍摄', cls: 'ok' },
+  open: { label: '损坏待修', cls: 'bad' },
+  resolving: { label: '返修中', cls: 'warn' },
+  resolved: { label: '返修闭环', cls: 'ok' },
+  available: { label: '可用', cls: 'ok' },
+  unavailable: { label: '临时更换/不可用', cls: 'warn' },
 }
 
 export function statusPill(key: string): { label: string; cls: string } {

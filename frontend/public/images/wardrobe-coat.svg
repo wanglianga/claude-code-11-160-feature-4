@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="900" height="560" fill="#f4ecd9"/>
+  <text x="450" y="48" text-anchor="middle" font-size="30" font-weight="800" fill="#22304a">《双影同袍》同款深灰双排扣风衣 · 实际衣件与可逆调节结构</text>
+  <text x="450" y="80" text-anchor="middle" font-size="17" fill="#6b5d44">衣件号 G-FY-01（共用主件）／G-FY-02（备用原坯）／G-FY-03（大码原坯）· 尺寸均为本题虚构</text>
+
+  <g transform="translate(250,100)">
+    <rect x="-30" y="-14" width="400" height="452" rx="18" fill="#fffaf0" stroke="#d8c9a8" stroke-width="3"/>
+    <text x="170" y="24" text-anchor="middle" font-size="20" font-weight="700" fill="#2f4a5a">G-FY-01 · 六组可逆结构（夹扣/调节带）</text>
+    <!-- coat -->
+    <path d="M170 56 L76 96 L50 400 L132 400 L170 250 L208 400 L290 400 L264 96 Z" fill="#4a4f58" stroke="#2e333b" stroke-width="4"/>
+    <path d="M170 56 L130 136 L170 196 L210 136 Z" fill="#5a606b" stroke="#2e333b" stroke-width="3"/>
+    <path d="M170 196 L170 400" stroke="#2e333b" stroke-width="4"/>
+    <!-- double breast buttons -->
+    <g fill="#d8c9a8" stroke="#8a7a55" stroke-width="2">
+      <circle cx="150" cy="150" r="9"/><circle cx="150" cy="200" r="9"/><circle cx="150" cy="250" r="9"/><circle cx="150" cy="300" r="9"/>
+      <circle cx="190" cy="150" r="9"/><circle cx="190" cy="200" r="9"/><circle cx="190" cy="250" r="9"/><circle cx="190" cy="300" r="9"/>
+    </g>
+    <!-- structure markers -->
+    <g stroke="#e0a93e" stroke-width="4" fill="none">
+      <!-- collar hook -->
+      <circle cx="170" cy="74" r="12"/>
+      <!-- shoulder clips -->
+      <rect x="86" y="104" width="22" height="12" rx="4" fill="#e0a93e" stroke="#8a5a17"/>
+      <rect x="232" y="104" width="22" height="12" rx="4" fill="#e0a93e" stroke="#8a5a17"/>
+      <!-- chest clips -->
+      <rect x="108" y="180" width="18" height="10" rx="3" fill="#e0a93e" stroke="#8a5a17"/>
+      <rect x="214" y="180" width="18" height="10" rx="3" fill="#e0a93e" stroke="#8a5a17"/>
+      <!-- waist cord/clips -->
+      <path d="M96 268 q74 22 148 0" stroke="#e0a93e" stroke-width="5"/>
+      <rect x="158" y="262" width="24" height="16" rx="4" fill="#e0a93e" stroke="#8a5a17"/>
+      <!-- sleeve clips -->
+      <rect x="60" y="300" width="26" height="14" rx="4" fill="#e0a93e" stroke="#8a5a17"/>
+      <rect x="254" y="300" width="26" height="14" rx="4" fill="#e0a93e" stroke="#8a5a17"/>
+      <!-- hem strap -->
+      <path d="M62 392 h216" stroke="#e0a93e" stroke-width="5" stroke-dasharray="10 7"/>
+    </g>
+  </g>
+
+  <!-- legend / callouts -->
+  <g font-size="17" fill="#3a4152">
+    <g transform="translate(60,120)">
+      <rect width="150" height="34" rx="8" fill="#faf0dd" stroke="#d9b36a"/>
+      <text x="14" y="23" font-weight="700" fill="#8a5a17">领口钩扣 ±</text>
+    </g>
+    <g transform="translate(60,170)">
+      <rect width="150" height="34" rx="8" fill="#faf0dd" stroke="#d9b36a"/>
+      <text x="14" y="23" font-weight="700" fill="#8a5a17">肩缝夹扣 −2.5</text>
+    </g>
+    <g transform="translate(60,220)">
+      <rect width="150" height="34" rx="8" fill="#faf0dd" stroke="#d9b36a"/>
+      <text x="14" y="23" font-weight="700" fill="#8a5a17">胸位调节夹</text>
+    </g>
+    <g transform="translate(60,270)">
+      <rect width="150" height="34" rx="8" fill="#faf0dd" stroke="#d9b36a"/>
+      <text x="14" y="23" font-weight="700" fill="#8a5a17">腰夹+抽绳</text>
+    </g>
+    <g transform="translate(690,120)">
+      <rect width="170" height="34" rx="8" fill="#faf0dd" stroke="#d9b36a"/>
+      <text x="14" y="23" font-weight="700" fill="#8a5a17">袖长夹扣 −6cm</text>
+    </g>
+    <g transform="translate(690,170)">
+      <rect width="170" height="34" rx="8" fill="#faf0dd" stroke="#d9b36a"/>
+      <text x="14" y="23" font-weight="700" fill="#8a5a17">下摆调节袢 −4</text>
+    </g>
+    <g transform="translate(690,220)">
+      <rect width="170" height="92" rx="10" fill="#fbe7e4" stroke="#e0a09a"/>
+      <text x="14" y="26" font-weight="800" fill="#a5332c">不可逆红线</text>
+      <text x="14" y="52" font-size="15">剪裁锁边后袖长永久</text>
+      <text x="14" y="74" font-size="15">变短，改数据库不能</text>
+      <text x="14" y="96" font-size="15" font-weight="700">恢复原长。</text>
+    </g>
+  </g>
+  <text x="450" y="536" text-anchor="middle" font-size="16" fill="#5a4128">可逆结构按演员保存配方（A：袖−5.5/腰−8 …；B：袖−3.5/腰−5 …）；换人=实际调节+复验+导演重核</text>
+</svg>
